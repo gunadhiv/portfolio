@@ -102,14 +102,16 @@ function ProjectVisual({ project }) {
   )
 }
 
-function ProjectCard({ project, onOpen, index }) {
+function ProjectCard({ project, onOpen, index, featured = false }) {
   return (
-    <motion.article {...fadeUp} transition={{ ...fadeUp.transition, delay: Math.min(index * 0.04, 0.2) }} className={`project-card ${project.featured ? 'featured' : ''}`}>
+    <motion.article {...fadeUp} transition={{ ...fadeUp.transition, delay: Math.min(index * 0.04, 0.2) }} className={`project-card ${featured ? 'featured' : ''}`}>
       <button className="card-hit" onClick={() => onOpen(project)} aria-label={`View ${project.title} case study`} />
+      {featured && <div className="featured-thumbnail"><img src={project.thumbnail || project.image} alt={project.thumbnailAlt || `${project.title} project visual`} loading="lazy" /></div>}
       <div className="project-body">
         <div className="card-topline"><span className="category-pill">{project.category}</span><span className="status-text">{project.year}</span></div>
         <h3>{project.title}</h3><p className="project-subtitle">{project.subtitle}</p>
         <p className="project-summary">{project.summary}</p>
+        {featured && <div className="featured-metrics">{project.impact.slice(0, 3).map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>}
         <div className="card-footer"><span className="status-text">{project.status}</span><span className="card-open">View project <ChevronRight size={16} /></span></div>
       </div>
     </motion.article>
@@ -118,25 +120,17 @@ function ProjectCard({ project, onOpen, index }) {
 
 function Projects({ onOpen }) {
   const [filter, setFilter] = useState('All Work')
-  const visible = useMemo(
-  () =>
-    filter === 'All Work'
-      ? projects
-      : projects.filter((project) => project.category === filter),
-  [filter]
-)
+  const featured = useMemo(() => projects.filter(p => p.featured).sort((a, b) => (a.featuredOrder || 99) - (b.featuredOrder || 99)).slice(0, 3), [])
+  const visible = useMemo(() => projects.filter(p => !featured.some(f => f.id === p.id) && (filter === 'All Work' || p.category === filter)), [filter, featured])
   return (
     <section id="projects" className="section-shell work-section">
-      <img
-        src="/projects/campus-banner.png"
-        alt="Campus architecture at dusk"
-        loading="lazy"
-        className="mb-10 h-auto w-full rounded-xl"
-      />
       <motion.div {...fadeUp} className="work-heading">
         <div className="section-label"><span>02</span> Selected Projects</div>
         <div><h2>Models, Markets, and Products.</h2><p>Click any project for the question, method, findings, and source visual.</p></div>
       </motion.div>
+      <p className="featured-intro">Start here: three projects spanning product strategy, predictive analytics, and investment decisions.</p>
+      <div className="featured-grid">{featured.map((project, index) => <ProjectCard key={project.id} project={project} onOpen={onOpen} index={index} featured />)}</div>
+      <h3 className="more-projects-heading">More projects</h3>
       <motion.div {...fadeUp} className="filter-row" role="tablist" aria-label="Project categories">
         {portfolio.categories.map((category) => (
           <button role="tab" aria-selected={filter === category} className={filter === category ? 'active' : ''} onClick={() => setFilter(category)} key={category}>{category}</button>

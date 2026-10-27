@@ -185,3 +185,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     gap: 20px;
   }
 }
+/* Three featured projects; remaining projects retain the compact layout. */
+.featured-intro { margin: 32px 0 24px; color: var(--muted); line-height: 1.7; }
+.featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.featured-grid .project-card.featured { display: flex; flex-direction: column; grid-column: auto; }
+.featured-grid .project-card.featured:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+.featured-thumbnail { background: var(--surface-2); min-width: 0; display: flex; align-items: center; }
+.featured-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: contain; }
+.featured-grid .project-body { padding: 30px; }
+.featured-grid .project-body h3 { font-size: clamp(24px, 2.5vw, 32px); margin-top: 18px; }
+.featured-grid .project-summary { display: block; overflow: visible; font-size: 15px; line-height: 1.7; }
+.featured-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 4px 0 24px; }
+.featured-metrics strong { display: block; font-size: 22px; color: var(--ink); }
+.featured-metrics span { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.more-projects-heading { margin: 64px 0 0; font-size: 24px; }
+.more-projects-heading + .filter-row { margin-top: 24px; }
+@media(max-width: 760px) { .featured-grid { grid-template-columns: minmax(0,1fr); gap: 20px; } .featured-grid .project-card.featured:first-child { display:flex; grid-column:auto; } .featured-grid .project-body { padding:24px; } .featured-metrics strong { font-size:20px; } }
