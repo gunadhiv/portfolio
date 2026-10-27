@@ -97,8 +97,8 @@ export const projects = [
       }
     ],
     "featuredOrder": 1,
-    "thumbnail": "/projects/tixr-thumbnail.svg",
-    "thumbnailAlt": "Conceptual venue shortlist illustration; not a geographic map."
+    "thumbnail": "/projects/tixrfront.jpg",
+    "thumbnailAlt": "Cover slide of pitch deck."
   },
   {
     "id": "film-risk",
@@ -149,8 +149,8 @@ export const projects = [
       }
     ],
     "featuredOrder": 3,
-    "thumbnail": "/projects/film-thumbnail.svg",
-    "thumbnailAlt": "Twelve-film slate illustration representing the recommended portfolio size."
+    "thumbnail": "/projects/filmfront.jpg",
+    "thumbnailAlt": "Cover slide of slide deck."
   },
   {
     "id": "xr-surgery",
@@ -611,10 +611,10 @@ export const projects = [
     "featured": true,
     "featuredOrder": 2,
     "status": "Course Team Project",
-    "image": "/projects/retention-thumbnail.svg",
-    "thumbnail": "/projects/retention-thumbnail.svg",
-    "thumbnailAlt": "Test F1 scores: logistic regression 0.614, random forest 0.640, gradient boosting 0.628.",
-    "summary": "Compared three classifiers on 40,000 players to predict day-14 retention from first-week behavior, connecting model performance to onboarding and engagement questions.",
+    "image": "/projects/retentionshap.jpg",
+    "thumbnail": "/projects/squadfront.jpg",
+    "thumbnailAlt": "Example of a squad RPG game: SquadTactics.",
+    "summary": "Compared three classifiers on 40,000 players to predict day-14 retention from first-week behavior: connecting model performance to onboarding and engagement questions.",
     "impact": [
       {
         "value": "40K",
@@ -637,16 +637,16 @@ export const projects = [
       "Cross-validation",
       "Feature engineering"
     ],
-    "problem": "Can behavior observed through day 7 identify players likely to remain active on day 14, and suggest where to investigate improvements to the early player experience?",
+    "problem": "Can a model be developed using player behavior to identify players likely to remain active on day 14?",
     "methodology": "Removed day-14 variables and player IDs to avoid target leakage; engineered 67 features from days 0, 1, 3, and 7, acquisition attributes, and mission win rates. Used a stratified 80/20 split, fold-specific preprocessing, and five-fold out-of-fold predictions to select the model and F1-maximizing threshold on training data. Compared logistic regression, random forest, and histogram gradient boosting on 8,000 held-out players.",
     "findings": [
       "Only 5.37% of the 40,000 players were retained at day 14, making retained-class F1 and precision–recall measures more informative than accuracy alone.",
       "Random Forest was selected by training cross-validation and achieved test F1 of 0.6395, versus 0.6139 for logistic regression and 0.6283 for gradient boosting. Its test average precision was 0.6534.",
-      "At the selected threshold, Random Forest identified 329 of 429 retained players (76.7% recall); 329 of 600 positive predictions were correct (54.8% precision).",
-      "Observed day-14 retention rose from about 0.6% among players inactive on days 1, 3, and 7 to about 57% among those active on all three checkpoints. This association motivates onboarding and return-visit experiments; it does not establish that a reward or reminder will improve retention.",
-      "Validate on a later install cohort and evaluate intervention costs before operational use. A retention classifier does not identify which players will benefit most from an intervention."
+      "At the selected threshold, Random Forest identified 329 of 429 retained players (76.7% recall).",
+      "Observed day-14 retention rose from about 0.6% among players inactive on days 1, 3, and 7 to about 57% among those active on all three checkpoints. This association motivates onboarding and return-visit experiments.",
+      "Validate on a later install cohort and evaluate intervention costs before operational use. This model provides cohorts to focus on for both early retention and long-term player retention."
     ],
-    "visualCaption": "Held-out test F1, with thresholds selected using training cross-validation. Scores describe prediction, not measured retention uplift.",
+    "visualCaption": "Top 15 influential features in Random Forest Model.",
     "links": [
       {
         "label": "Download notebook",
