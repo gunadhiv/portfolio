@@ -130,7 +130,7 @@ function Projects({ onOpen }) {
       </motion.div>
       <p className="featured-intro">Start here: three projects spanning product strategy, predictive analytics, and investment decisions.</p>
       <div className="featured-grid">{featured.map((project, index) => <ProjectCard key={project.id} project={project} onOpen={onOpen} index={index} featured />)}</div>
-      <h3 className="more-projects-heading">More projects</h3>
+      <h3 className="more-projects-heading">More Projects</h3>
       <motion.div {...fadeUp} className="filter-row" role="tablist" aria-label="Project categories">
         {portfolio.categories.map((category) => (
           <button role="tab" aria-selected={filter === category} className={filter === category ? 'active' : ''} onClick={() => setFilter(category)} key={category}>{category}</button>
