@@ -37,7 +37,8 @@ function Nav({ motionEnabled, onToggleMotion }) {
         <a href="#about" onClick={() => setOpen(false)}>About</a>
         <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
       </nav>
-      <button className="motion-toggle" onClick={onToggleMotion} aria-pressed={!motionEnabled}>
+      <button className="motion-toggle" onClick={onToggleMotion} aria-pressed={motionEnabled} title="Toggle ambient animation and transitions">
+        <span className="motion-indicator" aria-hidden="true" />
         {motionEnabled ? <Pause size={13} /> : <Play size={13} />}
         Motion {motionEnabled ? 'on' : 'off'}
       </button>
@@ -60,17 +61,9 @@ function Hero() {
         <p>I study how people choose, engage, and return—then turn the evidence into clearer product decisions.</p>
         <div className="availability"><span className="status-dot" />{profile.availability}</div>
       </motion.div>
-      <a className="scroll-cue" href="#work">Selected work <ArrowDownRight size={17} /></a>
+      <a className="scroll-cue" href="#about">About Vivienne <ArrowDownRight size={17} /></a>
     </section>
   )
-}
-
-function AboutIntro() {
-  return <motion.section {...reveal} className="section-shell intro-strip" aria-label="Short introduction">
-    <span>About</span>
-    <p>I’m Vivienne, a product analyst and strategist interested in how data, culture, and human behavior shape what people choose—and what they return to.</p>
-    <a href="#about">More about me <ArrowDownRight size={15} /></a>
-  </motion.section>
 }
 
 function Metric({ item }) {
@@ -82,7 +75,7 @@ function Metric({ item }) {
   </div>
 }
 
-function SelectedWork({ onOpen }) {
+function SelectedWork({ onOpen, onReadFull }) {
   const selected = selectedIds.map(id => projects.find(project => project.id === id)).filter(Boolean)
   const questions = {
     'tixr-pulse': 'Where should a ticketing platform expand next?',
@@ -107,7 +100,7 @@ function SelectedWork({ onOpen }) {
       </div>
       <div className="selected-work selected-chapters">
         {selected.map((project, index) => (
-          <motion.button {...reveal} type="button" className="project-chapter" key={project.id} onClick={() => onOpen(project)}>
+          <motion.article {...reveal} className="project-chapter" key={project.id}>
             <div className="chapter-image">
               <img src={project.image} alt={`${project.title} project presentation`} />
               <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
@@ -120,9 +113,12 @@ function SelectedWork({ onOpen }) {
                 <span>{metricLabels[results[project.id].type]}</span>
                 <p>{results[project.id].text}</p>
               </div>
-              <span className="open-case">Open case study <ArrowRight size={16} /></span>
+              <div className="chapter-actions">
+                {project.caseStudy === 'full' && <button className="primary-case" onClick={() => onReadFull(project)}>Read full case study <ArrowRight size={16} /></button>}
+                <button className="open-case" onClick={() => onOpen(project)}>{project.caseStudy === 'full' ? 'Quick view' : 'Open project'} <ArrowRight size={16} /></button>
+              </div>
             </div>
-          </motion.button>
+          </motion.article>
         ))}
       </div>
     </section>
@@ -197,7 +193,7 @@ function About() {
   )
 }
 
-function ProjectModal({ project, onClose }) {
+function ProjectModal({ project, onClose, onReadFull }) {
   useEffect(() => {
     const listener = event => event.key === 'Escape' && onClose()
     document.body.style.overflow = 'hidden'
@@ -222,11 +218,61 @@ function ProjectModal({ project, onClose }) {
           <div className="case-section"><span>Evidence</span><p>{project.methodology}</p></div>
           <div className="case-section"><span>Decision</span><ul>{project.findings.map(finding => <li key={finding}>{finding}</li>)}</ul></div>
           <div className="modal-tech">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
+          {project.caseStudy === 'full' && <button className="modal-full-link" onClick={() => { onClose(); onReadFull(project) }}>Read full scrolling case study <ArrowRight size={15} /></button>}
           {project.links.length > 0 && <div className="modal-links">{project.links.map(link => <a href={link.url} target="_blank" rel="noreferrer" key={link.url}>{link.label}<ExternalLink size={15} /></a>)}</div>}
         </div>
       </motion.aside>
     </motion.div>
   )
+}
+
+function FullCaseStudy({ project, onClose }) {
+  useEffect(() => {
+    const listener = event => event.key === 'Escape' && onClose()
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', listener)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', listener) }
+  }, [onClose])
+
+  const funnel = [
+    ['345', 'Unique visitors'],
+    ['15', 'Accounts created'],
+    ['9', 'Generated itinerary'],
+    ['6', 'Reached final plan'],
+  ]
+
+  return <motion.div className="full-case" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <header className="full-case-nav">
+      <button onClick={onClose}>← Back to portfolio</button>
+      <span>WeTrip · Full case study</span>
+      <button onClick={onClose} aria-label="Close full case study"><X size={19} /></button>
+    </header>
+    <div className="full-case-body">
+      <section className="full-case-hero section-shell">
+        <div>
+          <p className="section-label">Product laboratory · 2026</p>
+          <h1>Get the trip out of the <em>group chat.</em></h1>
+          <p>{project.summary}</p>
+          <div className="modal-tech">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
+        </div>
+        <img src={project.image} alt="WeTrip final presentation cover" />
+      </section>
+      <section className="case-outcomes section-shell">
+        <div><span>Post-launch evidence</span><p>Descriptive measurements from the initial public release—not a causal uplift claim.</p></div>
+        {project.impact.map(item => <Metric item={item} key={item.label} />)}
+      </section>
+      <section className="case-narrative section-shell">
+        <aside aria-label="Case study sections"><span>01 Question</span><span>02 Evidence</span><span>03 Decision</span><span>04 Outcome</span></aside>
+        <div className="case-story">
+          <article><p className="section-label">01 · Question</p><h2>Can group interest become a plan everyone agrees to?</h2><p>{project.problem}</p></article>
+          <article><p className="section-label">02 · Evidence</p><h2>Research, build, then measure the live funnel.</h2><p>{project.methodology}</p><div className="launch-funnel">{funnel.map(([value, label], index) => <div style={{ '--funnel-width': `${100 - index * 16}%` }} key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></article>
+          <article><p className="section-label">03 · Decision</p><h2>Prioritize a shorter path to first value.</h2><ul>{project.findings.slice(1).map(finding => <li key={finding}>{finding}</li>)}</ul></article>
+          <article><p className="section-label">04 · Outcome and limits</p><h2>Real usage, carefully described.</h2><p>The launch reached 345 unique visitors, 26 created trips, and six final plans. A third of created accounts returned after seven or more days. These are observed launch outcomes; they do not establish that any single feature caused the behavior.</p></article>
+        </div>
+      </section>
+      <section className="full-case-next"><div className="section-shell"><p className="section-label">Next step</p><h2>Improve mobile onboarding, shorten time to itinerary, and measure the next cohort.</h2><button onClick={onClose}>Explore the rest of the work <ArrowRight size={17} /></button></div></section>
+    </div>
+  </motion.div>
 }
 
 function Contact() {
@@ -251,10 +297,12 @@ function Footer() {
 
 export default function App() {
   const [selected, setSelected] = useState(null)
+  const [fullProject, setFullProject] = useState(null)
   const [motionEnabled, setMotionEnabled] = useState(true)
   useEffect(() => {
     document.documentElement.classList.toggle('motion-off', !motionEnabled)
-    return () => document.documentElement.classList.remove('motion-off')
+    document.documentElement.classList.toggle('motion-on', motionEnabled)
+    return () => { document.documentElement.classList.remove('motion-off'); document.documentElement.classList.remove('motion-on') }
   }, [motionEnabled])
-  return <MotionConfig reducedMotion={motionEnabled ? 'never' : 'always'}><Nav motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} /><main><Hero /><AboutIntro /><SelectedWork onOpen={setSelected} /><Practice /><Archive onOpen={setSelected} /><About /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence></MotionConfig>
+  return <MotionConfig reducedMotion={motionEnabled ? 'never' : 'always'}><Nav motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} /><main><Hero /><About /><SelectedWork onOpen={setSelected} onReadFull={setFullProject} /><Practice /><Archive onOpen={setSelected} /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} onReadFull={setFullProject} />}{fullProject && <FullCaseStudy project={fullProject} onClose={() => setFullProject(null)} />}</AnimatePresence></MotionConfig>
 }

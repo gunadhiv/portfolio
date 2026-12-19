@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">14-Day Player Retention model comparison</title>
+  <desc id="desc">Editorial chart showing held-out F1 scores for three retention models.</desc>
+  <rect width="1200" height="750" fill="#172033"/>
+  <path d="M0 585 C210 520 330 690 560 610 S920 505 1200 590 V750 H0Z" fill="#3157c8" opacity=".32"/>
+  <path d="M750 0 C920 120 1060 30 1200 135 V0Z" fill="#c85a46" opacity=".9"/>
+  <g fill="#f4f0e8" font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="82" font-size="22" letter-spacing="5">PRODUCT ANALYTICS · MODEL RESULT</text>
+    <text x="72" y="175" font-family="Georgia, serif" font-size="72">14-Day Player Retention</text>
+    <text x="72" y="222" font-size="27" fill="#c7c9d0">Predicting who returns after the first week</text>
+  </g>
+  <g transform="translate(72 315)" font-family="Arial, Helvetica, sans-serif">
+    <text y="-32" fill="#f4f0e8" font-size="18" letter-spacing="3">HELD-OUT TEST F1</text>
+    <g transform="translate(0 0)"><rect width="590" height="54" fill="#f4f0e8" opacity=".16"/><rect width="566" height="54" fill="#687b57"/><text x="18" y="35" fill="#fffdf8" font-size="20">Random Forest · 0.640</text></g>
+    <g transform="translate(0 76)"><rect width="590" height="54" fill="#f4f0e8" opacity=".16"/><rect width="556" height="54" fill="#3157c8"/><text x="18" y="35" fill="#fffdf8" font-size="20">Gradient Boosting · 0.628</text></g>
+    <g transform="translate(0 152)"><rect width="590" height="54" fill="#f4f0e8" opacity=".16"/><rect width="543" height="54" fill="#c85a46"/><text x="18" y="35" fill="#fffdf8" font-size="20">Logistic Regression · 0.614</text></g>
+  </g>
+  <g transform="translate(790 335)" fill="#f4f0e8">
+    <text font-family="Georgia, serif" font-size="94">40K</text><text y="42" font-family="Arial" font-size="17" letter-spacing="3">PLAYERS · SCOPE METRIC</text>
+    <text y="155" font-family="Georgia, serif" font-size="94">76.7%</text><text y="197" font-family="Arial" font-size="17" letter-spacing="3">RECALL · MODEL RESULT</text>
+  </g>
+</svg>

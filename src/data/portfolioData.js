@@ -646,6 +646,7 @@ export const projects = [
     "year": "2026",
     "featured": true,
     "status": "Launched team product",
+    "caseStudy": "full",
     "image": "/projects/wetrip.png",
     "summary": "Built and launched a pre-trip planning product for friend groups, then used live analytics and usability tests to prioritize the next release.",
     "impact": [
