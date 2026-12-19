@@ -592,8 +592,8 @@ export const projects = [
     "featured": true,
     "featuredOrder": 2,
     "status": "Course Team Project",
-    "image": "/projects/retention-thumbnail.svg",
-    "thumbnail": "/projects/retention-thumbnail.svg",
+    "image": "/projects/retention-graphs.jpg",
+    "thumbnail": "/projects/retention-graphs.jpg",
     "thumbnailAlt": "Test F1 scores: logistic regression 0.614, random forest 0.640, gradient boosting 0.628.",
     "summary": "Compared three classifiers on 40,000 players to predict day-14 retention from first-week behavior, connecting model performance to onboarding and engagement questions.",
     "impact": [
@@ -647,7 +647,7 @@ export const projects = [
     "featured": true,
     "status": "Launched team product",
     "caseStudy": "full",
-    "image": "/projects/wetrip.png",
+    "image": "/projects/wetrip-slide.jpg",
     "summary": "Built and launched a pre-trip planning product for friend groups, then used live analytics and usability tests to prioritize the next release.",
     "impact": [
       {
@@ -708,7 +708,7 @@ export const projects = [
     "year": "2026",
     "featured": false,
     "status": "Course team project",
-    "image": "/projects/fantuan.png",
+    "image": "/projects/fantuan-slide.jpg",
     "summary": "Used conjoint analysis and latent-class segmentation to recommend a student membership structure while making the limits of hypothetical choice explicit.",
     "impact": [
       {
@@ -757,7 +757,7 @@ export const projects = [
     "featured": false,
     "status": "1st Place · MIGA Teardown Showdown",
     "recognition": "1st Place · 6 teams",
-    "image": "/projects/clash-of-critters.png",
+    "image": "/projects/clash-of-critters-slide.jpg",
     "summary": "Combined structured playtesting with market context to diagnose onboarding and progression friction and prioritize three product recommendations.",
     "impact": [
       {

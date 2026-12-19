@@ -304,5 +304,30 @@ export default function App() {
     document.documentElement.classList.toggle('motion-on', motionEnabled)
     return () => { document.documentElement.classList.remove('motion-off'); document.documentElement.classList.remove('motion-on') }
   }, [motionEnabled])
+  useEffect(() => {
+    if (!motionEnabled) return undefined
+    const animations = []
+    const animateAll = (selector, keyframes, options) => {
+      document.querySelectorAll(selector).forEach(element => animations.push(element.animate(keyframes, options)))
+    }
+    animateAll('.hero-stroke, .practice-paint, .portrait-wrap .paint-mark', [
+      { transform: 'rotate(-1deg) translate3d(-8px, 0, 0)' },
+      { transform: 'rotate(.7deg) translate3d(12px, -5px, 0)' },
+    ], { duration: 4200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    animateAll('.chapter-image img', [
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.04)' },
+    ], { duration: 6500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    animateAll('.scroll-cue svg', [
+      { transform: 'translateY(0)' },
+      { transform: 'translateY(7px)' },
+      { transform: 'translateY(0)' },
+    ], { duration: 1500, iterations: Infinity, easing: 'ease-in-out' })
+    animateAll('.status-dot', [
+      { boxShadow: '0 0 0 4px rgba(104,123,87,.14)' },
+      { boxShadow: '0 0 0 10px rgba(104,123,87,.03)' },
+    ], { duration: 1800, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    return () => animations.forEach(animation => animation.cancel())
+  }, [motionEnabled])
   return <MotionConfig reducedMotion={motionEnabled ? 'never' : 'always'}><Nav motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} /><main><Hero /><About /><SelectedWork onOpen={setSelected} onReadFull={setFullProject} /><Practice /><Archive onOpen={setSelected} /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} onReadFull={setFullProject} />}{fullProject && <FullCaseStudy project={fullProject} onClose={() => setFullProject(null)} />}</AnimatePresence></MotionConfig>
 }
