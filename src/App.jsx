@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, BriefcaseBusiness, ExternalLink,
-  GitBranch, Mail, Menu, X,
+  GitBranch, Mail, Menu, Pause, Play, X,
 } from 'lucide-react'
 import { portfolio, projects } from './data/portfolioData'
 
@@ -13,13 +13,20 @@ const reveal = {
   transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
 }
 
-const selectedIds = ['tixr-pulse', 'player-retention', 'SquadTrip']
+const selectedIds = ['tixr-pulse', 'wetrip', 'player-retention']
+const metricLabels = { observed: 'Observed outcome', model: 'Model result', scope: 'Scope metric' }
+const archiveGroups = {
+  Products: ['fantuan-membership', 'beautiq', 'onebasa', 'ysl-presence', 'shopami'],
+  Analytics: ['film-risk', 'xr-surgery', 'tiktok-regression', 'tuneworks', 'patient-segmentation', 'RPG', 'fantuan-membership'],
+  Gaming: ['clash-of-critters', 'RPG'],
+  'Case comps': ['clash-of-critters', 'tixr-pulse', 'onebasa', 'cava', 'ysl-presence', 'beautiq'],
+}
 
 function PaintMark({ tone = 'blue', className = '' }) {
   return <span className={`paint-mark paint-${tone} ${className}`} aria-hidden="true"><i /><b /></span>
 }
 
-function Nav() {
+function Nav({ motionEnabled, onToggleMotion }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="site-header">
@@ -30,6 +37,10 @@ function Nav() {
         <a href="#about" onClick={() => setOpen(false)}>About</a>
         <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
       </nav>
+      <button className="motion-toggle" onClick={onToggleMotion} aria-pressed={!motionEnabled}>
+        {motionEnabled ? <Pause size={13} /> : <Play size={13} />}
+        Motion {motionEnabled ? 'on' : 'off'}
+      </button>
       <button className="menu-button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label="Toggle menu">
         {open ? <X /> : <Menu />}
       </button>
@@ -54,32 +65,63 @@ function Hero() {
   )
 }
 
+function AboutIntro() {
+  return <motion.section {...reveal} className="section-shell intro-strip" aria-label="Short introduction">
+    <span>About</span>
+    <p>I’m Vivienne, a product analyst and strategist interested in how data, culture, and human behavior shape what people choose—and what they return to.</p>
+    <a href="#about">More about me <ArrowDownRight size={15} /></a>
+  </motion.section>
+}
+
+function Metric({ item }) {
+  const type = item.type || 'scope'
+  return <div className={`metric metric-${type}`}>
+    <span>{metricLabels[type]}</span>
+    <strong>{item.value}</strong>
+    <small>{item.label}</small>
+  </div>
+}
+
 function SelectedWork({ onOpen }) {
   const selected = selectedIds.map(id => projects.find(project => project.id === id)).filter(Boolean)
   const questions = {
     'tixr-pulse': 'Where should a ticketing platform expand next?',
+    wetrip: 'Can a live product get group trips past the group chat?',
     'player-retention': 'Who returns after the first week?',
-    SquadTrip: 'How do groups move from maybe to booked?',
   }
   const disciplines = {
     'tixr-pulse': 'Product strategy',
+    wetrip: 'Product laboratory',
     'player-retention': 'Product analytics',
-    SquadTrip: 'Product prototype',
   }
-  const tones = ['blue', 'red', 'green']
+  const results = {
+    'tixr-pulse': { type: 'model', text: 'Three priority markets surfaced through a four-stage venue scoring pipeline.' },
+    wetrip: { type: 'observed', text: '345 visitors created 26 trips; 33% of accounts returned after seven or more days.' },
+    'player-retention': { type: 'model', text: 'A random forest reached 0.640 held-out F1 across 40,000 players.' },
+  }
 
   return (
     <section id="work" className="section-shell work-section">
-      <div className="section-kicker"><span>Selected work</span><small>Three questions worth opening</small></div>
-      <div className="selected-list">
+      <div className="section-kicker work-kicker">
+        <div><span>Selected work</span><small>Three questions worth opening</small></div>
+      </div>
+      <div className="selected-work selected-chapters">
         {selected.map((project, index) => (
-          <motion.button {...reveal} type="button" className="selected-row" key={project.id} onClick={() => onOpen(project)}>
-            <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
-            <strong>{project.title}</strong>
-            <em>{questions[project.id]}</em>
-            <small>{disciplines[project.id]} · {project.year}</small>
-            <PaintMark tone={tones[index]} />
-            <ArrowRight className="row-arrow" size={21} />
+          <motion.button {...reveal} type="button" className="project-chapter" key={project.id} onClick={() => onOpen(project)}>
+            <div className="chapter-image">
+              <img src={project.image} alt={`${project.title} project presentation`} />
+              <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div className="chapter-copy">
+              <small>{disciplines[project.id]} · {project.year}</small>
+              <h3>{project.title}</h3>
+              <p>{questions[project.id]}</p>
+              <div className={`result-line result-${results[project.id].type}`}>
+                <span>{metricLabels[results[project.id].type]}</span>
+                <p>{results[project.id].text}</p>
+              </div>
+              <span className="open-case">Open case study <ArrowRight size={16} /></span>
+            </div>
           </motion.button>
         ))}
       </div>
@@ -107,14 +149,23 @@ function Practice() {
 }
 
 function Archive({ onOpen }) {
+  const [filter, setFilter] = useState('All')
   const archive = useMemo(() => projects.filter(project => !selectedIds.includes(project.id)), [])
+  const filtered = filter === 'All' ? archive : archive.filter(project => archiveGroups[filter]?.includes(project.id))
+  const groupsFor = project => Object.entries(archiveGroups).filter(([, ids]) => ids.includes(project.id)).map(([group]) => group)
   return (
     <section className="archive-section section-shell">
-      <div className="section-kicker"><span>Project archive</span><small>{archive.length} additional studies & prototypes</small></div>
-      <div className="archive-list">
-        {archive.map(project => (
-          <button type="button" key={project.id} onClick={() => onOpen(project)}>
-            <span>{project.title}</span><small>{project.category}</small><time>{project.year}</time><ArrowRight size={16} />
+      <div className="section-kicker archive-kicker"><div><span>More work</span><small>{archive.length} studies, products & prototypes</small></div></div>
+      <div className="archive-filters" aria-label="Filter projects">
+        {['All', ...Object.keys(archiveGroups)].map(group => <button className={filter === group ? 'active' : ''} key={group} onClick={() => setFilter(group)}>{group}</button>)}
+      </div>
+      <div className="archive-grid">
+        {filtered.map(project => (
+          <button type="button" className="archive-card" key={project.id} onClick={() => onOpen(project)}>
+            <div className="archive-image"><img src={project.image} alt="" />{project.recognition && <span className="recognition">{project.recognition}</span>}</div>
+            <div className="archive-card-head"><h3>{project.title}</h3><ArrowRight size={17} /></div>
+            <p>{project.summary}</p>
+            <div className="archive-tags">{groupsFor(project).map(group => <span key={group}>{group}</span>)}<time>{project.year}</time></div>
           </button>
         ))}
       </div>
@@ -163,9 +214,10 @@ function ProjectModal({ project, onClose }) {
         </div>
         <div className="modal-content">
           <div className="modal-meta"><span>{project.category}</span><span>{project.year} · {project.status}</span></div>
+          {project.recognition && <div className="modal-recognition">{project.recognition}</div>}
           <h2>{project.title}</h2>
           <p className="modal-subtitle">{project.subtitle}</p>
-          <div className="modal-metrics">{project.impact.map(item => <div key={item.label}><strong>{item.value}</strong><small>{item.label}</small></div>)}</div>
+          <div className="modal-metrics">{project.impact.map(item => <Metric item={item} key={item.label} />)}</div>
           <div className="case-section"><span>Question</span><p>{project.problem}</p></div>
           <div className="case-section"><span>Evidence</span><p>{project.methodology}</p></div>
           <div className="case-section"><span>Decision</span><ul>{project.findings.map(finding => <li key={finding}>{finding}</li>)}</ul></div>
@@ -199,5 +251,10 @@ function Footer() {
 
 export default function App() {
   const [selected, setSelected] = useState(null)
-  return <><Nav /><main><Hero /><SelectedWork onOpen={setSelected} /><Practice /><Archive onOpen={setSelected} /><About /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence></>
+  const [motionEnabled, setMotionEnabled] = useState(true)
+  useEffect(() => {
+    document.documentElement.classList.toggle('motion-off', !motionEnabled)
+    return () => document.documentElement.classList.remove('motion-off')
+  }, [motionEnabled])
+  return <MotionConfig reducedMotion={motionEnabled ? 'never' : 'always'}><Nav motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} /><main><Hero /><AboutIntro /><SelectedWork onOpen={setSelected} /><Practice /><Archive onOpen={setSelected} /><About /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence></MotionConfig>
 }

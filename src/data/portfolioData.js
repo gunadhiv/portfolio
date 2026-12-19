@@ -64,15 +64,18 @@ export const projects = [
     "impact": [
       {
         "value": "3",
-        "label": "priority markets"
+        "label": "priority markets",
+        "type": "model"
       },
       {
         "value": "200+",
-        "label": "venues / country"
+        "label": "venues / country",
+        "type": "scope"
       },
       {
         "value": "4-Stage",
-        "label": "Scoring pipeline"
+        "label": "Scoring pipeline",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -97,8 +100,8 @@ export const projects = [
       }
     ],
     "featuredOrder": 1,
-    "thumbnail": "/projects/tixrfront.jpg",
-    "thumbnailAlt": "Cover slide of pitch deck."
+    "thumbnail": "/projects/tixr-thumbnail.svg",
+    "thumbnailAlt": "Conceptual venue shortlist illustration; not a geographic map."
   },
   {
     "id": "film-risk",
@@ -113,15 +116,18 @@ export const projects = [
     "impact": [
       {
         "value": "804",
-        "label": "films modeled"
+        "label": "films modeled",
+        "type": "scope"
       },
       {
         "value": "2-stage",
-        "label": "optimization"
+        "label": "optimization",
+        "type": "scope"
       },
       {
         "value": "12 films",
-        "label": "risk-adjusted portfolio"
+        "label": "risk-adjusted portfolio",
+        "type": "model"
       }
     ],
     "tech": [
@@ -149,8 +155,8 @@ export const projects = [
       }
     ],
     "featuredOrder": 3,
-    "thumbnail": "/projects/filmfront.jpg",
-    "thumbnailAlt": "Cover slide of slide deck."
+    "thumbnail": "/projects/film-thumbnail.svg",
+    "thumbnailAlt": "Twelve-film slate illustration representing the recommended portfolio size."
   },
   {
     "id": "xr-surgery",
@@ -165,7 +171,8 @@ export const projects = [
     "impact": [
       {
         "value": "3",
-        "label": "Adoption Scenarios"
+        "label": "Adoption Scenarios",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -205,11 +212,13 @@ export const projects = [
     "impact": [
       {
         "value": "2,912",
-        "label": "videos"
+        "label": "videos",
+        "type": "scope"
       },
       {
         "value": "668",
-        "label": "creators"
+        "label": "creators",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -250,7 +259,8 @@ export const projects = [
     "impact": [
       {
         "value": "4",
-        "label": "core product features"
+        "label": "core product features",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -286,7 +296,8 @@ export const projects = [
     "impact": [
       {
         "value": "5-year",
-        "label": "growth strategy"
+        "label": "growth strategy",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -323,11 +334,13 @@ export const projects = [
     "impact": [
       {
         "value": "~65%",
-        "label": "potential hardware margin"
+        "label": "potential hardware margin",
+        "type": "model"
       },
       {
         "value": "~80%",
-        "label": "potential pod margin"
+        "label": "potential pod margin",
+        "type": "model"
       }
     ],
     "tech": [
@@ -364,11 +377,13 @@ export const projects = [
     "impact": [
       {
         "value": "4",
-        "label": "product modules"
+        "label": "product modules",
+        "type": "scope"
       },
       {
         "value": "2-sided",
-        "label": "platform"
+        "label": "platform",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -393,48 +408,6 @@ export const projects = [
     ]
   },
   {
-    "id": "SquadTrip",
-    "title": "SquadTrip",
-    "subtitle": "Group trip pre-planner that wrangles the friends for you",
-    "category": "Vibe Coding",
-    "year": "2026",
-    "featured": false,
-    "status": "Live Prototype",
-    "image": "/projects/squadtrip.jpg",
-    "summary": "Prototyped a group trip planning app that keeps everyone moving from \"we should go somewhere\" to locked dates, a destination, a budget, and a schedule for Applied Product Management.",
-    "impact": [
-      {
-        "value": "10+",
-        "label": "features"
-      }
-    ],
-    "tech": [
-      "Lovable",
-      "AI-assisted build",
-      "UX prototyping",
-      "Group coordination"
-    ],
-    "problem": "Group trips stall in chat threads: dates never lock, budgets clash, and a few people go quiet while the organizer ends up doing all the chasing.",
-    "methodology": "Built a trip home with a per-member readiness tracker, a shared availability calendar that highlights the best overlapping dates, a destination poll, a dream board, an AI-generated schedule, and an expense split, all in one product.",
-    "findings": [
-      "A readiness view (e.g. \"4 of 5 in\") with a one-tap Nudge makes it obvious who is holding the group up.",
-      "An auto-remind rule (3, 5, 7, or 10 days) plus a date reconfirmation step reduces the host's manual follow-up before booking.",
-      "Budget tiers and hidden emergency contacts surface cost and safety concerns early, without cluttering the main flow.",
-      "The next iteration should test whether nudges feel helpful or pushy with real friend groups, and whether the premium tier fits."
-    ],
-    "visualCaption": "SquadTrip Dreamboard feature.",
-    "links": [
-      {
-        "label": "Live prototype",
-        "url": "https://dreamsquadtrip.lovable.app/"
-      },
-      {
-        "label": "Lean Canvas",
-        "url": "/documents/lean-canvas.xlsx"
-      }
-    ]
-  },
-  {
     "id": "shopami",
     "title": "ShopAmi",
     "subtitle": "AI-assisted shopping prototype",
@@ -447,7 +420,8 @@ export const projects = [
     "impact": [
       {
         "value": "Live",
-        "label": "public prototype"
+        "label": "public prototype",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -481,7 +455,8 @@ export const projects = [
     "impact": [
       {
         "value": "SQL",
-        "label": "end-to-end analysis"
+        "label": "end-to-end analysis",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -518,15 +493,18 @@ export const projects = [
     "impact": [
       {
         "value": "985",
-        "label": "patients in focused cohort"
+        "label": "patients in focused cohort",
+        "type": "scope"
       },
       {
         "value": "45–64",
-        "label": "patient age range"
+        "label": "patient age range",
+        "type": "scope"
       },
       {
         "value": "2",
-        "label": "exploratory patient segments"
+        "label": "exploratory patient segments",
+        "type": "model"
       }
     ],
     "tech": [
@@ -568,15 +546,18 @@ export const projects = [
     "impact": [
       {
         "value": "4",
-        "label": "spending–retention segments"
+        "label": "spending–retention segments",
+        "type": "model"
       },
       {
         "value": "2",
-        "label": "clustering methods compared"
+        "label": "clustering methods compared",
+        "type": "scope"
       },
       {
         "value": "D0–D1",
-        "label": "early behavior focus"
+        "label": "early behavior focus",
+        "type": "scope"
       }
     ],
     "tech": [
@@ -611,22 +592,25 @@ export const projects = [
     "featured": true,
     "featuredOrder": 2,
     "status": "Course Team Project",
-    "image": "/projects/retentionshap.jpg",
-    "thumbnail": "/projects/squadfront.jpg",
-    "thumbnailAlt": "Example of a squad RPG game: SquadTactics.",
-    "summary": "Compared three classifiers on 40,000 players to predict day-14 retention from first-week behavior: connecting model performance to onboarding and engagement questions.",
+    "image": "/projects/retention-thumbnail.svg",
+    "thumbnail": "/projects/retention-thumbnail.svg",
+    "thumbnailAlt": "Test F1 scores: logistic regression 0.614, random forest 0.640, gradient boosting 0.628.",
+    "summary": "Compared three classifiers on 40,000 players to predict day-14 retention from first-week behavior, connecting model performance to onboarding and engagement questions.",
     "impact": [
       {
         "value": "40K",
-        "label": "players analyzed"
+        "label": "players analyzed",
+        "type": "scope"
       },
       {
         "value": "0.640",
-        "label": "held-out test F1"
+        "label": "held-out test F1",
+        "type": "model"
       },
       {
         "value": "76.7%",
-        "label": "retained-player recall"
+        "label": "retained-player recall",
+        "type": "model"
       }
     ],
     "tech": [
@@ -637,20 +621,179 @@ export const projects = [
       "Cross-validation",
       "Feature engineering"
     ],
-    "problem": "Can a model be developed using player behavior to identify players likely to remain active on day 14?",
+    "problem": "Can behavior observed through day 7 identify players likely to remain active on day 14, and suggest where to investigate improvements to the early player experience?",
     "methodology": "Removed day-14 variables and player IDs to avoid target leakage; engineered 67 features from days 0, 1, 3, and 7, acquisition attributes, and mission win rates. Used a stratified 80/20 split, fold-specific preprocessing, and five-fold out-of-fold predictions to select the model and F1-maximizing threshold on training data. Compared logistic regression, random forest, and histogram gradient boosting on 8,000 held-out players.",
     "findings": [
       "Only 5.37% of the 40,000 players were retained at day 14, making retained-class F1 and precision–recall measures more informative than accuracy alone.",
       "Random Forest was selected by training cross-validation and achieved test F1 of 0.6395, versus 0.6139 for logistic regression and 0.6283 for gradient boosting. Its test average precision was 0.6534.",
-      "At the selected threshold, Random Forest identified 329 of 429 retained players (76.7% recall).",
-      "Observed day-14 retention rose from about 0.6% among players inactive on days 1, 3, and 7 to about 57% among those active on all three checkpoints. This association motivates onboarding and return-visit experiments.",
-      "Validate on a later install cohort and evaluate intervention costs before operational use. This model provides cohorts to focus on for both early retention and long-term player retention."
+      "At the selected threshold, Random Forest identified 329 of 429 retained players (76.7% recall); 329 of 600 positive predictions were correct (54.8% precision).",
+      "Observed day-14 retention rose from about 0.6% among players inactive on days 1, 3, and 7 to about 57% among those active on all three checkpoints. This association motivates onboarding and return-visit experiments; it does not establish that a reward or reminder will improve retention.",
+      "Validate on a later install cohort and evaluate intervention costs before operational use. A retention classifier does not identify which players will benefit most from an intervention."
     ],
-    "visualCaption": "Top 15 influential features in Random Forest Model.",
+    "visualCaption": "Held-out test F1, with thresholds selected using training cross-validation. Scores describe prediction, not measured retention uplift.",
     "links": [
       {
         "label": "Download notebook",
-        "url": "/notebooks/player-retention.ipynb"
+        "url": "/documents/player-retention.ipynb"
+      }
+    ]
+  },
+  {
+    "id": "wetrip",
+    "title": "WeTrip",
+    "subtitle": "Getting group trips out of the chat and into the world",
+    "category": "Product Laboratory",
+    "year": "2026",
+    "featured": true,
+    "status": "Launched team product",
+    "image": "/projects/wetrip.png",
+    "summary": "Built and launched a pre-trip planning product for friend groups, then used live analytics and usability tests to prioritize the next release.",
+    "impact": [
+      {
+        "value": "345",
+        "label": "unique visitors",
+        "type": "observed"
+      },
+      {
+        "value": "26",
+        "label": "trips created",
+        "type": "observed"
+      },
+      {
+        "value": "33%",
+        "label": "7+ day account return",
+        "type": "observed"
+      }
+    ],
+    "tech": [
+      "Lovable",
+      "Product analytics",
+      "Usability testing",
+      "Rapid prototyping"
+    ],
+    "problem": "Friend-group trips often stall between an enthusiastic group chat and a plan everyone has actually agreed to.",
+    "methodology": "Surveyed 45 people, then developed the earlier SquadTrip concept into WeTrip: a shared planning flow with readiness tracking, date and destination voting, a DreamBoard, group picks, reminders, and itinerary generation. After launch, the team reviewed Lovable analytics and usability sessions to prioritize the next release.",
+    "findings": [
+      "The live product reached 345 unique visitors, 15 created accounts, and 26 created trips.",
+      "Nine groups generated an itinerary and six reached a final plan; the funnel also showed a 59% bounce rate and a 40-second average visit.",
+      "A third of created accounts returned after seven or more days, while 43% of traffic came from mobile—evidence to improve mobile onboarding and shorten time to first value.",
+      "The team shipped 27+ updates from feedback; these are measured product activities and outcomes, not proof of causal uplift."
+    ],
+    "visualCaption": "WeTrip launch presentation and post-launch funnel.",
+    "links": [
+      {
+        "label": "Download final presentation",
+        "url": "/documents/wetrip-final-presentation.pptx"
+      },
+      {
+        "label": "Visit WeTrip",
+        "url": "https://wetrip.dev"
+      },
+      {
+        "label": "View earlier SquadTrip prototype",
+        "url": "https://dreamsquadtrip.lovable.app/"
+      },
+      {
+        "label": "View Lean Canvas",
+        "url": "/documents/lean-canvas.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "fantuan-membership",
+    "title": "Fantuan Student Membership",
+    "subtitle": "Conjoint research for a student delivery pass",
+    "category": "Product Strategy",
+    "year": "2026",
+    "featured": false,
+    "status": "Course team project",
+    "image": "/projects/fantuan.png",
+    "summary": "Used conjoint analysis and latent-class segmentation to recommend a student membership structure while making the limits of hypothetical choice explicit.",
+    "impact": [
+      {
+        "value": "67",
+        "label": "qualified respondents",
+        "type": "scope"
+      },
+      {
+        "value": "324",
+        "label": "profiles simulated",
+        "type": "scope"
+      },
+      {
+        "value": "40.3%",
+        "label": "simulated preference",
+        "type": "model"
+      }
+    ],
+    "tech": [
+      "Conjoint analysis",
+      "Latent-class segmentation",
+      "Preference simulation",
+      "Product pricing"
+    ],
+    "problem": "What membership offer would be most compelling to Los Angeles college students without confusing modeled preference with actual market demand?",
+    "methodology": "Collected 67 qualified responses across 12 choice tasks, estimated attribute effects, compared latent-class solutions, and simulated 324 plan profiles using assumed unit economics.",
+    "findings": [
+      "Delivery economics represented 74% of combined attribute importance; delivery fee mattered substantially more than brand.",
+      "The $6.99 configuration reached 40.3% simulated preference share, while the recommendation was to begin by testing a $4.99 student offer.",
+      "The sample was small, choices were hypothetical, and financial inputs were assumed, so the results are model outputs—not observed market share or profitability."
+    ],
+    "visualCaption": "Fantuan student membership conjoint study.",
+    "links": [
+      {
+        "label": "Download final presentation",
+        "url": "/documents/fantuan-student-membership.pptx"
+      }
+    ]
+  },
+  {
+    "id": "clash-of-critters",
+    "title": "Clash of Critters Teardown",
+    "subtitle": "A progression and monetization critique of a live mobile game",
+    "category": "Consumer Culture",
+    "year": "2026",
+    "featured": false,
+    "status": "1st Place · MIGA Teardown Showdown",
+    "recognition": "1st Place · 6 teams",
+    "image": "/projects/clash-of-critters.png",
+    "summary": "Combined structured playtesting with market context to diagnose onboarding and progression friction and prioritize three product recommendations.",
+    "impact": [
+      {
+        "value": "18h",
+        "label": "combined playtest",
+        "type": "scope"
+      },
+      {
+        "value": "3",
+        "label": "prioritized proposals",
+        "type": "scope"
+      },
+      {
+        "value": "175",
+        "label": "top ICE score",
+        "type": "model"
+      }
+    ],
+    "tech": [
+      "Game teardown",
+      "Progression analysis",
+      "ICE prioritization",
+      "Market research"
+    ],
+    "problem": "Where does the early player journey create avoidable friction, and which changes should a live team investigate first?",
+    "methodology": "Logged 18 combined playtest hours, mapped progression and monetization systems, and used ICE scoring to compare an autoplay release, feeding tutorial, and earlier boss challenge.",
+    "findings": [
+      "The teardown placed first among six teams in the MIGA Teardown Showdown.",
+      "Autoplay pinball was the highest-scoring recommendation, followed by clearer feeding guidance and an earlier boss challenge.",
+      "The ICE scores are prioritization outputs that still require player testing; they are not measured improvements.",
+      "Third-party install and revenue estimates provide market context only and are not outcomes attributable to this teardown."
+    ],
+    "visualCaption": "Clash of Critters teardown cover.",
+    "links": [
+      {
+        "label": "View teardown",
+        "url": "/documents/clash-of-critters-teardown.pdf"
       }
     ]
   }
