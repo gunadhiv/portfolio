@@ -23,7 +23,7 @@ const archiveGroups = {
 }
 
 function PaintMark({ tone = 'blue', className = '' }) {
-  return <span className={`paint-mark paint-${tone} ${className}`} aria-hidden="true"><i /><b /></span>
+  return <motion.span className={`paint-mark paint-${tone} ${className}`} aria-hidden="true" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-35px' }} transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}><i /><b /></motion.span>
 }
 
 function Nav({ motionEnabled, onToggleMotion }) {
