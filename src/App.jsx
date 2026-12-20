@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, BriefcaseBusiness, ExternalLink,
-  GitBranch, Mail, Menu, Pause, Play, X,
+  GitBranch, Mail, Menu, X,
 } from 'lucide-react'
 import { portfolio, projects } from './data/portfolioData'
 
@@ -22,11 +22,41 @@ const archiveGroups = {
   'Case comps': ['clash-of-critters', 'tixr-pulse', 'onebasa', 'cava', 'ysl-presence', 'beautiq'],
 }
 
-function PaintMark({ tone = 'blue', className = '' }) {
-  return <motion.span className={`paint-mark paint-${tone} ${className}`} aria-hidden="true" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-35px' }} transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}><i /><b /></motion.span>
+function IntroBrush() {
+  const [visible, setVisible] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('portfolio-intro-brush-seen') !== 'true'
+    } catch {
+      return true
+    }
+  })
+
+  useEffect(() => {
+    if (!visible) return undefined
+    try {
+      window.sessionStorage.setItem('portfolio-intro-brush-seen', 'true')
+    } catch {
+      // The intro can still play when browser storage is unavailable.
+    }
+    const timer = window.setTimeout(() => setVisible(false), 2500)
+    return () => window.clearTimeout(timer)
+  }, [visible])
+
+  return <AnimatePresence>{visible && (
+    <motion.div
+      className="intro-brush"
+      aria-hidden="true"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0] }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 2.4, times: [0, 0.18, 0.58, 1], ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div><motion.span initial={{ scaleX: 0.18 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></div>
+    </motion.div>
+  )}</AnimatePresence>
 }
 
-function Nav({ motionEnabled, onToggleMotion }) {
+function Nav() {
   const [open, setOpen] = useState(false)
   return (
     <header className="site-header">
@@ -37,11 +67,6 @@ function Nav({ motionEnabled, onToggleMotion }) {
         <a href="#about" onClick={() => setOpen(false)}>About</a>
         <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
       </nav>
-      <button className="motion-toggle" onClick={onToggleMotion} aria-pressed={motionEnabled} title="Toggle ambient animation and transitions">
-        <span className="motion-indicator" aria-hidden="true" />
-        {motionEnabled ? <Pause size={13} /> : <Play size={13} />}
-        Motion {motionEnabled ? 'on' : 'off'}
-      </button>
       <button className="menu-button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label="Toggle menu">
         {open ? <X /> : <Menu />}
       </button>
@@ -55,7 +80,6 @@ function Hero() {
     <section id="top" className="hero section-shell">
       <motion.div {...reveal} className="hero-title-wrap">
         <h1>Product analytics<br />with a <em>point of view.</em></h1>
-        <PaintMark tone="blue" className="hero-stroke" />
       </motion.div>
       <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.12 }} className="hero-foot">
         <p>I study how people choose, engage, and return—then turn the evidence into clearer product decisions.</p>
@@ -133,7 +157,6 @@ function Practice() {
           <p className="section-label">The practice</p>
           <h2>Evidence, judgment,<br />and a willingness to revise.</h2>
         </div>
-        <PaintMark tone="red" className="practice-paint" />
       </motion.div>
       <motion.div {...reveal} className="principles">
         <article><span>01</span><h3>Find the real question</h3><p>I translate broad business problems into decisions that data can meaningfully support.</p></article>
@@ -175,7 +198,6 @@ function About() {
       <div className="section-shell about-grid">
         <motion.div {...reveal} className="portrait-wrap">
           <img src="/profile-website.jpg" alt={`${portfolio.profile.name}, product analyst and strategist`} />
-          <PaintMark tone="green" />
         </motion.div>
         <motion.div {...reveal} className="about-copy">
           <p className="section-label">About Vivienne</p>
@@ -206,7 +228,7 @@ function ProjectModal({ project, onClose, onReadFull }) {
       <motion.aside className="project-modal" aria-modal="true" role="dialog" aria-label={`${project.title} case study`} initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', stiffness: 290, damping: 32 }} onMouseDown={event => event.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close project"><X /></button>
         <div className="modal-cover">
-          {project.image ? <img src={project.image} alt="" /> : <PaintMark tone="blue" />}
+          {project.image ? <img src={project.image} alt="" /> : <div className="modal-placeholder" />}
         </div>
         <div className="modal-content">
           <div className="modal-meta"><span>{project.category}</span><span>{project.year} · {project.status}</span></div>
@@ -298,36 +320,5 @@ function Footer() {
 export default function App() {
   const [selected, setSelected] = useState(null)
   const [fullProject, setFullProject] = useState(null)
-  const [motionEnabled, setMotionEnabled] = useState(true)
-  useEffect(() => {
-    document.documentElement.classList.toggle('motion-off', !motionEnabled)
-    document.documentElement.classList.toggle('motion-on', motionEnabled)
-    return () => { document.documentElement.classList.remove('motion-off'); document.documentElement.classList.remove('motion-on') }
-  }, [motionEnabled])
-  useEffect(() => {
-    if (!motionEnabled) return undefined
-    const animations = []
-    const animateAll = (selector, keyframes, options) => {
-      document.querySelectorAll(selector).forEach(element => animations.push(element.animate(keyframes, options)))
-    }
-    animateAll('.hero-stroke, .practice-paint, .portrait-wrap .paint-mark', [
-      { transform: 'rotate(-1deg) translate3d(-8px, 0, 0)' },
-      { transform: 'rotate(.7deg) translate3d(12px, -5px, 0)' },
-    ], { duration: 4200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
-    animateAll('.chapter-image img', [
-      { transform: 'scale(1)' },
-      { transform: 'scale(1.04)' },
-    ], { duration: 6500, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
-    animateAll('.scroll-cue svg', [
-      { transform: 'translateY(0)' },
-      { transform: 'translateY(7px)' },
-      { transform: 'translateY(0)' },
-    ], { duration: 1500, iterations: Infinity, easing: 'ease-in-out' })
-    animateAll('.status-dot', [
-      { boxShadow: '0 0 0 4px rgba(104,123,87,.14)' },
-      { boxShadow: '0 0 0 10px rgba(104,123,87,.03)' },
-    ], { duration: 1800, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
-    return () => animations.forEach(animation => animation.cancel())
-  }, [motionEnabled])
-  return <MotionConfig reducedMotion={motionEnabled ? 'never' : 'always'}><Nav motionEnabled={motionEnabled} onToggleMotion={() => setMotionEnabled(value => !value)} /><main><Hero /><About /><SelectedWork onOpen={setSelected} onReadFull={setFullProject} /><Practice /><Archive onOpen={setSelected} /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} onReadFull={setFullProject} />}{fullProject && <FullCaseStudy project={fullProject} onClose={() => setFullProject(null)} />}</AnimatePresence></MotionConfig>
+  return <><IntroBrush /><Nav /><main><Hero /><About /><SelectedWork onOpen={setSelected} onReadFull={setFullProject} /><Practice /><Archive onOpen={setSelected} /><Contact /></main><Footer /><AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} onReadFull={setFullProject} />}{fullProject && <FullCaseStudy project={fullProject} onClose={() => setFullProject(null)} />}</AnimatePresence></>
 }
