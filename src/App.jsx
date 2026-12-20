@@ -25,7 +25,7 @@ const archiveGroups = {
 function IntroBrush() {
   const [visible, setVisible] = useState(() => {
     try {
-      return window.sessionStorage.getItem('portfolio-intro-brush-seen') !== 'true'
+      return window.sessionStorage.getItem('portfolio-intro-brush-v2-seen') !== 'true'
     } catch {
       return true
     }
@@ -34,11 +34,11 @@ function IntroBrush() {
   useEffect(() => {
     if (!visible) return undefined
     try {
-      window.sessionStorage.setItem('portfolio-intro-brush-seen', 'true')
+      window.sessionStorage.setItem('portfolio-intro-brush-v2-seen', 'true')
     } catch {
       // The intro can still play when browser storage is unavailable.
     }
-    const timer = window.setTimeout(() => setVisible(false), 2500)
+    const timer = window.setTimeout(() => setVisible(false), 2900)
     return () => window.clearTimeout(timer)
   }, [visible])
 
@@ -49,9 +49,9 @@ function IntroBrush() {
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 2.4, times: [0, 0.18, 0.58, 1], ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 2.8, times: [0, 0.12, 0.66, 1], ease: [0.22, 1, 0.36, 1] }}
     >
-      <div><motion.span initial={{ scaleX: 0.18 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></div>
+      <div><motion.span initial={{ scaleX: 0.04 }} animate={{ scaleX: 1 }} transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }} /></div>
     </motion.div>
   )}</AnimatePresence>
 }
